@@ -1,0 +1,2096 @@
+SAIDA DA EMULACAO DO SKETCH - Quinta-feira, Grupo 6
+Gerada em 14/11/2026 compilando tres_bombas_grupo6.ino com g++ e um Arduino simulado
+(Serial, pinos, LCD, analogRead e relogio simulados). Os potenciometros recebem
+valores fixos. Linhas que comecam com '>' sao o que foi digitado no monitor serial;
+'#HW' mostra os pinos (C1/C2/C3 = LEDs das colunas, do 1o verde ao 2o vermelho;
+avisos 46/47/48; buzzer no 49) e '#LCD' a tela 16x2.
+As linhas de tempo real do modo normal (A0=... A1=...) foram omitidas.
+Isto NAO substitui o teste na placa: mostra que a logica do sketch faz o esperado.
+
+==================================================================================
+ TESTE 4.1
+==================================================================================
+> LOAD
+  MODO CPU (trabalho). Digite NORMAL para voltar ao painel.
+  LOAD: execucao interrompida, saidas desligadas, display apagado.
+  Memoria zerada (128 posicoes). Carga comeca em 0x00. Digite as instrucoes e END.
+> READ 1
+  0x00 | 0001010000000000   [OP=0001 X=01 R=00 VALOR=00000000] READ 1  gravada
+> ON 1
+  0x01 | 0011010000000000   [OP=0011 X=01 R=00 VALOR=00000000] ON 1  gravada
+> OFF 1
+  0x02 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> HALT
+  0x03 | 1111000000000000   [OP=1111 X=00 R=00 VALOR=00000000] HALT  gravada
+> END
+  END: carga finalizada com 4 instrucao(oes), de 0x00 a 0x03. Use RUN (passo a passo) ou AUTO.
+> MEM 0x00 0x05
+  END  | PALAVRA BINARIA (W = 16 bits)
+  -----+---------------------------
+  0x00 | 0001010000000000
+  0x01 | 0011010000000000
+  0x02 | 0100010000000000
+  0x03 | 1111000000000000
+  0x04 | 0000000000000000
+  0x05 | 0000000000000000
+  Ocupacao: 4 de 128 posicoes (64 de 2048 bits). Carregado: 0x00 a 0x03 (carga finalizada).
+> LOAD
+  LOAD: execucao interrompida, saidas desligadas, display apagado.
+  Memoria zerada (128 posicoes). Carga comeca em 0x00. Digite as instrucoes e END.
+> ; programa do teste 4.1 com comentarios
+  (linha vazia ou so comentario: ignorada, nenhuma posicao ocupada)
+> READ 1      ; le o reservatorio 1
+  0x00 | 0001010000000000   [OP=0001 X=01 R=00 VALOR=00000000] READ 1  gravada
+>    ; linha so de comentario
+  (linha vazia ou so comentario: ignorada, nenhuma posicao ocupada)
+> ON 1        ; liga a bomba 1
+  0x01 | 0011010000000000   [OP=0011 X=01 R=00 VALOR=00000000] ON 1  gravada
+> OFF 1       ; desliga a bomba 1
+  0x02 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> HALT
+  0x03 | 1111000000000000   [OP=1111 X=00 R=00 VALOR=00000000] HALT  gravada
+> END
+  END: carga finalizada com 4 instrucao(oes), de 0x00 a 0x03. Use RUN (passo a passo) ou AUTO.
+> MEM 0x00 0x05
+  END  | PALAVRA BINARIA (W = 16 bits)
+  -----+---------------------------
+  0x00 | 0001010000000000
+  0x01 | 0011010000000000
+  0x02 | 0100010000000000
+  0x03 | 1111000000000000
+  0x04 | 0000000000000000
+  0x05 | 0000000000000000
+  Ocupacao: 4 de 128 posicoes (64 de 2048 bits). Carregado: 0x00 a 0x03 (carga finalizada).
+
+==================================================================================
+ TESTE 4.2
+==================================================================================
+> LOAD
+  MODO CPU (trabalho). Digite NORMAL para voltar ao painel.
+  LOAD: execucao interrompida, saidas desligadas, display apagado.
+  Memoria zerada (128 posicoes). Carga comeca em 0x00. Digite as instrucoes e END.
+> READ 1
+  0x00 | 0001010000000000   [OP=0001 X=01 R=00 VALOR=00000000] READ 1  gravada
+> ON 1
+  0x01 | 0011010000000000   [OP=0011 X=01 R=00 VALOR=00000000] ON 1  gravada
+> OFF 1
+  0x02 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> HALT
+  0x03 | 1111000000000000   [OP=1111 X=00 R=00 VALOR=00000000] HALT  gravada
+> END
+  END: carga finalizada com 4 instrucao(oes), de 0x00 a 0x03. Use RUN (passo a passo) ou AUTO.
+> RUN
+  RUN: modo passo a passo a partir de 0x00. Envie STEP ou * para cada instrucao.
+> STEP
+  [0x00] IR=0001010000000000  READ 1
+         ACC=+50 (00110010)  FLAGS: sem comparacao valida
+         NIVEL: B1=50% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x01
+> *
+  [0x01] IR=0011010000000000  ON 1
+         ACC=+50 (00110010)  FLAGS: sem comparacao valida
+         NIVEL: B1=50% B2=--- B3=---
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x02
+> *
+  [0x02] IR=0100010000000000  OFF 1
+         ACC=+50 (00110010)  FLAGS: sem comparacao valida
+         NIVEL: B1=50% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x03
+> *
+  [0x03] IR=1111000000000000  HALT
+         ACC=+50 (00110010)  FLAGS: sem comparacao valida
+         NIVEL: B1=50% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO: parado (HALT)
+  HALT: programa encerrado normalmente (saidas mantidas). Use RUN ou AUTO para executar de novo.
+> *
+  STEP ignorado: o programa esta parado (HALT, STOP ou erro). Use RUN ou AUTO.
+
+==================================================================================
+ TESTE 4.3
+==================================================================================
+> LOAD
+  MODO CPU (trabalho). Digite NORMAL para voltar ao painel.
+  LOAD: execucao interrompida, saidas desligadas, display apagado.
+  Memoria zerada (128 posicoes). Carga comeca em 0x00. Digite as instrucoes e END.
+> READ 1
+  0x00 | 0001010000000000   [OP=0001 X=01 R=00 VALOR=00000000] READ 1  gravada
+> READ 2
+  0x01 | 0001100000000000   [OP=0001 X=10 R=00 VALOR=00000000] READ 2  gravada
+> READ 3
+  0x02 | 0001110000000000   [OP=0001 X=11 R=00 VALOR=00000000] READ 3  gravada
+> HALT
+  0x03 | 1111000000000000   [OP=1111 X=00 R=00 VALOR=00000000] HALT  gravada
+> END
+  END: carga finalizada com 4 instrucao(oes), de 0x00 a 0x03. Use RUN (passo a passo) ou AUTO.
+> AUTO
+  AUTO: execucao continua a partir de 0x00 (STOP cancela).
+  [0x00] IR=0001010000000000  READ 1
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=0% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x01
+  [0x01] IR=0001100000000000  READ 2
+         ACC=+50 (00110010)  FLAGS: sem comparacao valida
+         NIVEL: B1=0% B2=50% B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x02
+  [0x02] IR=0001110000000000  READ 3
+         ACC=+100 (01100100)  FLAGS: sem comparacao valida
+         NIVEL: B1=0% B2=50% B3=100%
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x03
+  [0x03] IR=1111000000000000  HALT
+         ACC=+100 (01100100)  FLAGS: sem comparacao valida
+         NIVEL: B1=0% B2=50% B3=100%
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO: parado (HALT)
+  HALT: programa encerrado normalmente (saidas mantidas). Use RUN ou AUTO para executar de novo.
+> STATUS
+  ---- STATUS ----
+  Modo: PARADO (HALT)
+  Memoria: 4 de 128 posicoes ocupadas (0x00 a 0x03), carga finalizada
+  PC=0x03  IR=1111000000000000
+  ACC=+100 (01100100)  FLAGS: sem comparacao valida
+  NIVEL: B1=0% B2=50% B3=100%
+  SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+
+==================================================================================
+ TESTE 4.4
+==================================================================================
+> LOAD
+  MODO CPU (trabalho). Digite NORMAL para voltar ao painel.
+  LOAD: execucao interrompida, saidas desligadas, display apagado.
+  Memoria zerada (128 posicoes). Carga comeca em 0x00. Digite as instrucoes e END.
+> READ 1        ; 0x00
+  0x00 | 0001010000000000   [OP=0001 X=01 R=00 VALOR=00000000] READ 1  gravada
+> CMP 1, 30     ; 0x01
+  0x01 | 1001010000011110   [OP=1001 X=01 R=00 VALOR=00011110] CMP 1, 30  gravada
+> JL 0x06       ; 0x02  abaixo de 30 -> LED 1
+  0x02 | 1011000000000110   [OP=1011 X=00 R=00 VALOR=00000110] JL 0x06  gravada
+> JE 0x08       ; 0x03  igual a 30   -> LED 2
+  0x03 | 1100000000001000   [OP=1100 X=00 R=00 VALOR=00001000] JE 0x08  gravada
+> JG 0x0A       ; 0x04  acima de 30  -> LED 3
+  0x04 | 1101000000001010   [OP=1101 X=00 R=00 VALOR=00001010] JG 0x0A  gravada
+> HALT          ; 0x05  (nunca chega aqui)
+  0x05 | 1111000000000000   [OP=1111 X=00 R=00 VALOR=00000000] HALT  gravada
+> LED 1         ; 0x06
+  0x06 | 0101010000000000   [OP=0101 X=01 R=00 VALOR=00000000] LED 1  gravada
+> HALT          ; 0x07
+  0x07 | 1111000000000000   [OP=1111 X=00 R=00 VALOR=00000000] HALT  gravada
+> LED 2         ; 0x08
+  0x08 | 0101100000000000   [OP=0101 X=10 R=00 VALOR=00000000] LED 2  gravada
+> HALT          ; 0x09
+  0x09 | 1111000000000000   [OP=1111 X=00 R=00 VALOR=00000000] HALT  gravada
+> LED 3         ; 0x0A
+  0x0A | 0101110000000000   [OP=0101 X=11 R=00 VALOR=00000000] LED 3  gravada
+> HALT          ; 0x0B
+  0x0B | 1111000000000000   [OP=1111 X=00 R=00 VALOR=00000000] HALT  gravada
+> END
+  END: carga finalizada com 12 instrucao(oes), de 0x00 a 0x0B. Use RUN (passo a passo) ou AUTO.
+> FORCAR 1 20
+  TESTE: leituras da bomba 1 vao dar 20% (dado de teste controlado).
+> AUTO
+  AUTO: execucao continua a partir de 0x00 (STOP cancela).
+  [0x00] IR=0001010000000000  READ 1
+         ACC=+20 (00010100)  FLAGS: sem comparacao valida
+         NIVEL: B1=20% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x01
+  [0x01] IR=1001010000011110  CMP 1, 30
+         ACC=-10 (11110110)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=20% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x02
+  [0x02] IR=1011000000000110  JL 0x06
+         ACC=-10 (11110110)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=20% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x06
+  [0x06] IR=0101010000000000  LED 1
+         ACC=-10 (11110110)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=20% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=100 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x07
+  [0x07] IR=1111000000000000  HALT
+         ACC=-10 (11110110)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=20% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=100 corretivo=000 buzzer=0 display=apagado
+         PROXIMO: parado (HALT)
+  HALT: programa encerrado normalmente (saidas mantidas). Use RUN ou AUTO para executar de novo.
+> FORCAR 1 30
+  TESTE: leituras da bomba 1 vao dar 30% (dado de teste controlado).
+> AUTO
+  AUTO: execucao continua a partir de 0x00 (STOP cancela).
+  [0x00] IR=0001010000000000  READ 1
+         ACC=+30 (00011110)  FLAGS: sem comparacao valida
+         NIVEL: B1=30% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x01
+  [0x01] IR=1001010000011110  CMP 1, 30
+         ACC=+0 (00000000)  FLAGS: L=0 Z=1 G=0
+         NIVEL: B1=30% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x02
+  [0x02] IR=1011000000000110  JL 0x06
+         ACC=+0 (00000000)  FLAGS: L=0 Z=1 G=0
+         NIVEL: B1=30% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x03
+  [0x03] IR=1100000000001000  JE 0x08
+         ACC=+0 (00000000)  FLAGS: L=0 Z=1 G=0
+         NIVEL: B1=30% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x08
+  [0x08] IR=0101100000000000  LED 2
+         ACC=+0 (00000000)  FLAGS: L=0 Z=1 G=0
+         NIVEL: B1=30% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=010 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x09
+  [0x09] IR=1111000000000000  HALT
+         ACC=+0 (00000000)  FLAGS: L=0 Z=1 G=0
+         NIVEL: B1=30% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=010 corretivo=000 buzzer=0 display=apagado
+         PROXIMO: parado (HALT)
+  HALT: programa encerrado normalmente (saidas mantidas). Use RUN ou AUTO para executar de novo.
+> FORCAR 1 40
+  TESTE: leituras da bomba 1 vao dar 40% (dado de teste controlado).
+> AUTO
+  AUTO: execucao continua a partir de 0x00 (STOP cancela).
+  [0x00] IR=0001010000000000  READ 1
+         ACC=+40 (00101000)  FLAGS: sem comparacao valida
+         NIVEL: B1=40% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x01
+  [0x01] IR=1001010000011110  CMP 1, 30
+         ACC=+10 (00001010)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=40% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x02
+  [0x02] IR=1011000000000110  JL 0x06
+         ACC=+10 (00001010)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=40% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x03
+  [0x03] IR=1100000000001000  JE 0x08
+         ACC=+10 (00001010)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=40% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x04
+  [0x04] IR=1101000000001010  JG 0x0A
+         ACC=+10 (00001010)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=40% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x0A
+  [0x0A] IR=0101110000000000  LED 3
+         ACC=+10 (00001010)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=40% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=001 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x0B
+  [0x0B] IR=1111000000000000  HALT
+         ACC=+10 (00001010)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=40% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=001 corretivo=000 buzzer=0 display=apagado
+         PROXIMO: parado (HALT)
+  HALT: programa encerrado normalmente (saidas mantidas). Use RUN ou AUTO para executar de novo.
+
+==================================================================================
+ TESTE 4.5
+==================================================================================
+> LOAD
+  MODO CPU (trabalho). Digite NORMAL para voltar ao painel.
+  LOAD: execucao interrompida, saidas desligadas, display apagado.
+  Memoria zerada (128 posicoes). Carga comeca em 0x00. Digite as instrucoes e END.
+> ON 1
+  0x00 | 0011010000000000   [OP=0011 X=01 R=00 VALOR=00000000] ON 1  gravada
+> ON 2
+  0x01 | 0011100000000000   [OP=0011 X=10 R=00 VALOR=00000000] ON 2  gravada
+> ON 3
+  0x02 | 0011110000000000   [OP=0011 X=11 R=00 VALOR=00000000] ON 3  gravada
+> LED 1
+  0x03 | 0101010000000000   [OP=0101 X=01 R=00 VALOR=00000000] LED 1  gravada
+> LED 2
+  0x04 | 0101100000000000   [OP=0101 X=10 R=00 VALOR=00000000] LED 2  gravada
+> LED 3
+  0x05 | 0101110000000000   [OP=0101 X=11 R=00 VALOR=00000000] LED 3  gravada
+> OFF 1
+  0x06 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 2
+  0x07 | 0100100000000000   [OP=0100 X=10 R=00 VALOR=00000000] OFF 2  gravada
+> OFF 3
+  0x08 | 0100110000000000   [OP=0100 X=11 R=00 VALOR=00000000] OFF 3  gravada
+> LEDOFF 1
+  0x09 | 0110010000000000   [OP=0110 X=01 R=00 VALOR=00000000] LEDOFF 1  gravada
+> LEDOFF 2
+  0x0A | 0110100000000000   [OP=0110 X=10 R=00 VALOR=00000000] LEDOFF 2  gravada
+> LEDOFF 3
+  0x0B | 0110110000000000   [OP=0110 X=11 R=00 VALOR=00000000] LEDOFF 3  gravada
+> ALARM 1
+  0x0C | 0111010000000000   [OP=0111 X=01 R=00 VALOR=00000000] ALARM 1  gravada
+> ALARM 2
+  0x0D | 0111100000000000   [OP=0111 X=10 R=00 VALOR=00000000] ALARM 2  gravada
+> SILENCE 1
+  0x0E | 1000010000000000   [OP=1000 X=01 R=00 VALOR=00000000] SILENCE 1  gravada
+> SILENCE 2
+  0x0F | 1000100000000000   [OP=1000 X=10 R=00 VALOR=00000000] SILENCE 2  gravada
+> HALT
+  0x10 | 1111000000000000   [OP=1111 X=00 R=00 VALOR=00000000] HALT  gravada
+> END
+  END: carga finalizada com 17 instrucao(oes), de 0x00 a 0x10. Use RUN (passo a passo) ou AUTO.
+> AUTO
+  AUTO: execucao continua a partir de 0x00 (STOP cancela).
+  [0x00] IR=0011010000000000  ON 1
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=--- B2=--- B3=---
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x01
+  [0x01] IR=0011100000000000  ON 2
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=--- B2=--- B3=---
+         SAIDAS: bombas=110 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x02
+  [0x02] IR=0011110000000000  ON 3
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=--- B2=--- B3=---
+         SAIDAS: bombas=111 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x03
+  [0x03] IR=0101010000000000  LED 1
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=--- B2=--- B3=---
+         SAIDAS: bombas=111 preventivo=100 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x04
+  [0x04] IR=0101100000000000  LED 2
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=--- B2=--- B3=---
+         SAIDAS: bombas=111 preventivo=110 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x05
+  [0x05] IR=0101110000000000  LED 3
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=--- B2=--- B3=---
+         SAIDAS: bombas=111 preventivo=111 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x06
+  [0x06] IR=0100010000000000  OFF 1
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=--- B2=--- B3=---
+         SAIDAS: bombas=011 preventivo=111 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x07
+  [0x07] IR=0100100000000000  OFF 2
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=--- B2=--- B3=---
+         SAIDAS: bombas=001 preventivo=111 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x08
+  [0x08] IR=0100110000000000  OFF 3
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=--- B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=111 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x09
+  [0x09] IR=0110010000000000  LEDOFF 1
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=--- B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=011 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x0A
+  [0x0A] IR=0110100000000000  LEDOFF 2
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=--- B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=001 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x0B
+  [0x0B] IR=0110110000000000  LEDOFF 3
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=--- B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x0C
+  ALARME CORRETIVO: bomba 1 (buzzer ligado)
+  [0x0C] IR=0111010000000000  ALARM 1
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=--- B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=100 buzzer=1 display=apagado
+         PROXIMO PC=0x0D
+  ALARME CORRETIVO: bomba 2 (buzzer ligado)
+  [0x0D] IR=0111100000000000  ALARM 2
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=--- B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=110 buzzer=1 display=apagado
+         PROXIMO PC=0x0E
+  SILENCE: corretiva da bomba 1 desativada; buzzer continua ligado (ainda ha corretiva ativa)
+  [0x0E] IR=1000010000000000  SILENCE 1
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=--- B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=010 buzzer=1 display=apagado
+         PROXIMO PC=0x0F
+  SILENCE: corretiva da bomba 2 desativada; buzzer desligado
+  [0x0F] IR=1000100000000000  SILENCE 2
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=--- B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x10
+  [0x10] IR=1111000000000000  HALT
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=--- B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO: parado (HALT)
+  HALT: programa encerrado normalmente (saidas mantidas). Use RUN ou AUTO para executar de novo.
+
+==================================================================================
+ TESTE 4.5 (continuacao) - onde cada saida da CPU acende na placa
+==================================================================================
+#mark --- Mesmo teste olhando os PINOS: cada bomba e a sua coluna ---
+> LOAD
+  MODO CPU (trabalho). Digite NORMAL para voltar ao painel.
+  LOAD: execucao interrompida, saidas desligadas, display apagado.
+  Memoria zerada (128 posicoes). Carga comeca em 0x00. Digite as instrucoes e END.
+> ON 1
+  0x00 | 0011010000000000   [OP=0011 X=01 R=00 VALOR=00000000] ON 1  gravada
+> LED 2
+  0x01 | 0101100000000000   [OP=0101 X=10 R=00 VALOR=00000000] LED 2  gravada
+> ALARM 3
+  0x02 | 0111110000000000   [OP=0111 X=11 R=00 VALOR=00000000] ALARM 3  gravada
+> ALARM 1
+  0x03 | 0111010000000000   [OP=0111 X=01 R=00 VALOR=00000000] ALARM 1  gravada
+> SILENCE 3
+  0x04 | 1000110000000000   [OP=1000 X=11 R=00 VALOR=00000000] SILENCE 3  gravada
+> HALT
+  0x05 | 1111000000000000   [OP=1111 X=00 R=00 VALOR=00000000] HALT  gravada
+> END
+  END: carga finalizada com 6 instrucao(oes), de 0x00 a 0x05. Use RUN (passo a passo) ou AUTO.
+> RUN
+  RUN: modo passo a passo a partir de 0x00. Envie STEP ou * para cada instrucao.
+> *
+  [0x00] IR=0011010000000000  ON 1
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=--- B2=--- B3=---
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x01
+   #HW C1=110000 C2=000000 C3=000000 avisos=000 buzzer(pino -1)=mudo
+   #LCD |CARGA prox 0x06 |
+   #LCD |--- --- ---  D- |
+> *
+  [0x01] IR=0101100000000000  LED 2
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=--- B2=--- B3=---
+         SAIDAS: bombas=100 preventivo=010 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x02
+   #HW C1=110000 C2=001100 C3=000000 avisos=000 buzzer(pino -1)=mudo
+   #LCD |CARGA prox 0x06 |
+   #LCD |--- --- ---  D- |
+> *
+  ALARME CORRETIVO: bomba 3 (buzzer ligado)
+  [0x02] IR=0111110000000000  ALARM 3
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=--- B2=--- B3=---
+         SAIDAS: bombas=100 preventivo=010 corretivo=001 buzzer=1 display=apagado
+         PROXIMO PC=0x03
+   #HW C1=110000 C2=001100 C3=000011 avisos=001 buzzer(pino 49)=SOM
+   #LCD |CARGA prox 0x06 |
+   #LCD |--- --- ---  D- |
+> *
+  ALARME CORRETIVO: bomba 1 (buzzer ligado)
+  [0x03] IR=0111010000000000  ALARM 1
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=--- B2=--- B3=---
+         SAIDAS: bombas=100 preventivo=010 corretivo=101 buzzer=1 display=apagado
+         PROXIMO PC=0x04
+   #HW C1=110011 C2=001100 C3=000011 avisos=101 buzzer(pino 49)=SOM
+   #LCD |CARGA prox 0x06 |
+   #LCD |--- --- ---  D- |
+> *
+  SILENCE: corretiva da bomba 3 desativada; buzzer continua ligado (ainda ha corretiva ativa)
+  [0x04] IR=1000110000000000  SILENCE 3
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=--- B2=--- B3=---
+         SAIDAS: bombas=100 preventivo=010 corretivo=100 buzzer=1 display=apagado
+         PROXIMO PC=0x05
+   #HW C1=110011 C2=001100 C3=000000 avisos=100 buzzer(pino 49)=SOM
+   #LCD |PC=0x05 ACC=+0  |
+   #LCD |--- --- ---  D- |
+> *
+  [0x05] IR=1111000000000000  HALT
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=--- B2=--- B3=---
+         SAIDAS: bombas=100 preventivo=010 corretivo=100 buzzer=1 display=apagado
+         PROXIMO: parado (HALT)
+  HALT: programa encerrado normalmente (saidas mantidas). Use RUN ou AUTO para executar de novo.
+   #HW C1=110011 C2=001100 C3=000000 avisos=100 buzzer(pino 49)=SOM
+   #LCD |PC=0x05 ACC=+0  |
+   #LCD |--- --- ---  D- |
+
+==================================================================================
+ TESTE 4.6
+==================================================================================
+> LOAD
+  MODO CPU (trabalho). Digite NORMAL para voltar ao painel.
+  LOAD: execucao interrompida, saidas desligadas, display apagado.
+  Memoria zerada (128 posicoes). Carga comeca em 0x00. Digite as instrucoes e END.
+> INFO 1
+  0x00 | 0010010000000000   [OP=0010 X=01 R=00 VALOR=00000000] INFO 1  gravada
+> INFO 2
+  0x01 | 0010100000000000   [OP=0010 X=10 R=00 VALOR=00000000] INFO 2  gravada
+> INFO 3
+  0x02 | 0010110000000000   [OP=0010 X=11 R=00 VALOR=00000000] INFO 3  gravada
+> HALT
+  0x03 | 1111000000000000   [OP=1111 X=00 R=00 VALOR=00000000] HALT  gravada
+> END
+  END: carga finalizada com 4 instrucao(oes), de 0x00 a 0x03. Use RUN (passo a passo) ou AUTO.
+> AUTO
+  AUTO: execucao continua a partir de 0x00 (STOP cancela).
+  INFO: bomba 1 = 50% -> digito 5 no display (LCD)
+  [0x00] IR=0010010000000000  INFO 1
+         ACC=+50 (00110010)  FLAGS: sem comparacao valida
+         NIVEL: B1=50% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=5
+         PROXIMO PC=0x01
+  INFO: bomba 2 = 100% -> digito 9 no display (LCD)
+  [0x01] IR=0010100000000000  INFO 2
+         ACC=+100 (01100100)  FLAGS: sem comparacao valida
+         NIVEL: B1=50% B2=100% B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=9
+         PROXIMO PC=0x02
+  INFO: bomba 3 = 0% -> digito 1 no display (LCD)
+  [0x02] IR=0010110000000000  INFO 3
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=50% B2=100% B3=0%
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=1
+         PROXIMO PC=0x03
+  [0x03] IR=1111000000000000  HALT
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=50% B2=100% B3=0%
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=1
+         PROXIMO: parado (HALT)
+  HALT: programa encerrado normalmente (saidas mantidas). Use RUN ou AUTO para executar de novo.
+> LOAD
+  LOAD: execucao interrompida, saidas desligadas, display apagado.
+  Memoria zerada (128 posicoes). Carga comeca em 0x00. Digite as instrucoes e END.
+> INFO 1
+  0x00 | 0010010000000000   [OP=0010 X=01 R=00 VALOR=00000000] INFO 1  gravada
+> HALT
+  0x01 | 1111000000000000   [OP=1111 X=00 R=00 VALOR=00000000] HALT  gravada
+> END
+  END: carga finalizada com 2 instrucao(oes), de 0x00 a 0x01. Use RUN (passo a passo) ou AUTO.
+> FORCAR 1 10
+  TESTE: leituras da bomba 1 vao dar 10% (dado de teste controlado).
+> AUTO
+  AUTO: execucao continua a partir de 0x00 (STOP cancela).
+  INFO: bomba 1 = 10% -> digito 1 no display (LCD)
+  [0x00] IR=0010010000000000  INFO 1
+         ACC=+10 (00001010)  FLAGS: sem comparacao valida
+         NIVEL: B1=10% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=1
+         PROXIMO PC=0x01
+  [0x01] IR=1111000000000000  HALT
+         ACC=+10 (00001010)  FLAGS: sem comparacao valida
+         NIVEL: B1=10% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=1
+         PROXIMO: parado (HALT)
+  HALT: programa encerrado normalmente (saidas mantidas). Use RUN ou AUTO para executar de novo.
+> FORCAR 1 11
+  TESTE: leituras da bomba 1 vao dar 11% (dado de teste controlado).
+> AUTO
+  AUTO: execucao continua a partir de 0x00 (STOP cancela).
+  INFO: bomba 1 = 11% -> digito 2 no display (LCD)
+  [0x00] IR=0010010000000000  INFO 1
+         ACC=+11 (00001011)  FLAGS: sem comparacao valida
+         NIVEL: B1=11% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=2
+         PROXIMO PC=0x01
+  [0x01] IR=1111000000000000  HALT
+         ACC=+11 (00001011)  FLAGS: sem comparacao valida
+         NIVEL: B1=11% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=2
+         PROXIMO: parado (HALT)
+  HALT: programa encerrado normalmente (saidas mantidas). Use RUN ou AUTO para executar de novo.
+> FORCAR 1 70
+  TESTE: leituras da bomba 1 vao dar 70% (dado de teste controlado).
+> AUTO
+  AUTO: execucao continua a partir de 0x00 (STOP cancela).
+  INFO: bomba 1 = 70% -> digito 7 no display (LCD)
+  [0x00] IR=0010010000000000  INFO 1
+         ACC=+70 (01000110)  FLAGS: sem comparacao valida
+         NIVEL: B1=70% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=7
+         PROXIMO PC=0x01
+  [0x01] IR=1111000000000000  HALT
+         ACC=+70 (01000110)  FLAGS: sem comparacao valida
+         NIVEL: B1=70% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=7
+         PROXIMO: parado (HALT)
+  HALT: programa encerrado normalmente (saidas mantidas). Use RUN ou AUTO para executar de novo.
+> FORCAR 1 71
+  TESTE: leituras da bomba 1 vao dar 71% (dado de teste controlado).
+> AUTO
+  AUTO: execucao continua a partir de 0x00 (STOP cancela).
+  INFO: bomba 1 = 71% -> digito 8 no display (LCD)
+  [0x00] IR=0010010000000000  INFO 1
+         ACC=+71 (01000111)  FLAGS: sem comparacao valida
+         NIVEL: B1=71% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=8
+         PROXIMO PC=0x01
+  [0x01] IR=1111000000000000  HALT
+         ACC=+71 (01000111)  FLAGS: sem comparacao valida
+         NIVEL: B1=71% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=8
+         PROXIMO: parado (HALT)
+  HALT: programa encerrado normalmente (saidas mantidas). Use RUN ou AUTO para executar de novo.
+> FORCAR 1 90
+  TESTE: leituras da bomba 1 vao dar 90% (dado de teste controlado).
+> AUTO
+  AUTO: execucao continua a partir de 0x00 (STOP cancela).
+  INFO: bomba 1 = 90% -> digito 8 no display (LCD)
+  [0x00] IR=0010010000000000  INFO 1
+         ACC=+90 (01011010)  FLAGS: sem comparacao valida
+         NIVEL: B1=90% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=8
+         PROXIMO PC=0x01
+  [0x01] IR=1111000000000000  HALT
+         ACC=+90 (01011010)  FLAGS: sem comparacao valida
+         NIVEL: B1=90% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=8
+         PROXIMO: parado (HALT)
+  HALT: programa encerrado normalmente (saidas mantidas). Use RUN ou AUTO para executar de novo.
+> FORCAR 1 91
+  TESTE: leituras da bomba 1 vao dar 91% (dado de teste controlado).
+> AUTO
+  AUTO: execucao continua a partir de 0x00 (STOP cancela).
+  INFO: bomba 1 = 91% -> digito 9 no display (LCD)
+  [0x00] IR=0010010000000000  INFO 1
+         ACC=+91 (01011011)  FLAGS: sem comparacao valida
+         NIVEL: B1=91% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=9
+         PROXIMO PC=0x01
+  [0x01] IR=1111000000000000  HALT
+         ACC=+91 (01011011)  FLAGS: sem comparacao valida
+         NIVEL: B1=91% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=9
+         PROXIMO: parado (HALT)
+  HALT: programa encerrado normalmente (saidas mantidas). Use RUN ou AUTO para executar de novo.
+> FORCAR 1 OFF
+  TESTE: bomba 1 volta a usar o potenciometro.
+
+==================================================================================
+ TESTE 4.7
+==================================================================================
+> LOAD
+  MODO CPU (trabalho). Digite NORMAL para voltar ao painel.
+  LOAD: execucao interrompida, saidas desligadas, display apagado.
+  Memoria zerada (128 posicoes). Carga comeca em 0x00. Digite as instrucoes e END.
+> OFF 1
+  0x00 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x01 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x02 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x03 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x04 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x05 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x06 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x07 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x08 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x09 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x0A | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x0B | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x0C | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x0D | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x0E | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x0F | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x10 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x11 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x12 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x13 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x14 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x15 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x16 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x17 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x18 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x19 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x1A | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x1B | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x1C | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x1D | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x1E | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x1F | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x20 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x21 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x22 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x23 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x24 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x25 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x26 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x27 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x28 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x29 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x2A | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x2B | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x2C | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x2D | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x2E | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x2F | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x30 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x31 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x32 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x33 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x34 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x35 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x36 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x37 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x38 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x39 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x3A | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x3B | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x3C | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x3D | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x3E | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x3F | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x40 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x41 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x42 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x43 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x44 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x45 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x46 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x47 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x48 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x49 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x4A | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x4B | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x4C | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x4D | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x4E | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x4F | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x50 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x51 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x52 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x53 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x54 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x55 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x56 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x57 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x58 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x59 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x5A | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x5B | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x5C | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x5D | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x5E | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x5F | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x60 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x61 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x62 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x63 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x64 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x65 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x66 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x67 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x68 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x69 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x6A | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x6B | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x6C | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x6D | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x6E | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x6F | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x70 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x71 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x72 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x73 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x74 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x75 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x76 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x77 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x78 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x79 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x7A | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x7B | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x7C | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x7D | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> OFF 1
+  0x7E | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> HALT
+  0x7F | 1111000000000000   [OP=1111 X=00 R=00 VALOR=00000000] HALT  gravada
+> OFF 1
+  ERRO (linha rejeitada, memoria nao alterada): memoria cheia: as 128 posicoes (0x00 a 0x7F) ja estao ocupadas.
+> END
+  END: carga finalizada com 128 instrucao(oes), de 0x00 a 0x7F. Use RUN (passo a passo) ou AUTO.
+> MEM 0x7C 0x7F
+  END  | PALAVRA BINARIA (W = 16 bits)
+  -----+---------------------------
+  0x7C | 0100010000000000
+  0x7D | 0100010000000000
+  0x7E | 0100010000000000
+  0x7F | 1111000000000000
+  Ocupacao: 128 de 128 posicoes (2048 de 2048 bits). Carregado: 0x00 a 0x7F (carga finalizada).
+> STATUS
+  ---- STATUS ----
+  Modo: PRONTO (use RUN ou AUTO)
+  Memoria: 128 de 128 posicoes ocupadas (0x00 a 0x7F), carga finalizada
+  PC=0x00  IR=0000000000000000
+  ACC=+0 (00000000)  FLAGS: sem comparacao valida
+  NIVEL: B1=--- B2=--- B3=---
+  SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+> MEM
+  END  | PALAVRA BINARIA (W = 16 bits)
+  -----+---------------------------
+  0x00 | 0100010000000000
+  0x01 | 0100010000000000
+  0x02 | 0100010000000000
+  0x03 | 0100010000000000
+  0x04 | 0100010000000000
+  0x05 | 0100010000000000
+  0x06 | 0100010000000000
+  0x07 | 0100010000000000
+  0x08 | 0100010000000000
+  0x09 | 0100010000000000
+  0x0A | 0100010000000000
+  0x0B | 0100010000000000
+  0x0C | 0100010000000000
+  0x0D | 0100010000000000
+  0x0E | 0100010000000000
+  0x0F | 0100010000000000
+  0x10 | 0100010000000000
+  0x11 | 0100010000000000
+  0x12 | 0100010000000000
+  0x13 | 0100010000000000
+  0x14 | 0100010000000000
+  0x15 | 0100010000000000
+  0x16 | 0100010000000000
+  0x17 | 0100010000000000
+  0x18 | 0100010000000000
+  0x19 | 0100010000000000
+  0x1A | 0100010000000000
+  0x1B | 0100010000000000
+  0x1C | 0100010000000000
+  0x1D | 0100010000000000
+  0x1E | 0100010000000000
+  0x1F | 0100010000000000
+  0x20 | 0100010000000000
+  0x21 | 0100010000000000
+  0x22 | 0100010000000000
+  0x23 | 0100010000000000
+  0x24 | 0100010000000000
+  0x25 | 0100010000000000
+  0x26 | 0100010000000000
+  0x27 | 0100010000000000
+  0x28 | 0100010000000000
+  0x29 | 0100010000000000
+  0x2A | 0100010000000000
+  0x2B | 0100010000000000
+  0x2C | 0100010000000000
+  0x2D | 0100010000000000
+  0x2E | 0100010000000000
+  0x2F | 0100010000000000
+  0x30 | 0100010000000000
+  0x31 | 0100010000000000
+  0x32 | 0100010000000000
+  0x33 | 0100010000000000
+  0x34 | 0100010000000000
+  0x35 | 0100010000000000
+  0x36 | 0100010000000000
+  0x37 | 0100010000000000
+  0x38 | 0100010000000000
+  0x39 | 0100010000000000
+  0x3A | 0100010000000000
+  0x3B | 0100010000000000
+  0x3C | 0100010000000000
+  0x3D | 0100010000000000
+  0x3E | 0100010000000000
+  0x3F | 0100010000000000
+  0x40 | 0100010000000000
+  0x41 | 0100010000000000
+  0x42 | 0100010000000000
+  0x43 | 0100010000000000
+  0x44 | 0100010000000000
+  0x45 | 0100010000000000
+  0x46 | 0100010000000000
+  0x47 | 0100010000000000
+  0x48 | 0100010000000000
+  0x49 | 0100010000000000
+  0x4A | 0100010000000000
+  0x4B | 0100010000000000
+  0x4C | 0100010000000000
+  0x4D | 0100010000000000
+  0x4E | 0100010000000000
+  0x4F | 0100010000000000
+  0x50 | 0100010000000000
+  0x51 | 0100010000000000
+  0x52 | 0100010000000000
+  0x53 | 0100010000000000
+  0x54 | 0100010000000000
+  0x55 | 0100010000000000
+  0x56 | 0100010000000000
+  0x57 | 0100010000000000
+  0x58 | 0100010000000000
+  0x59 | 0100010000000000
+  0x5A | 0100010000000000
+  0x5B | 0100010000000000
+  0x5C | 0100010000000000
+  0x5D | 0100010000000000
+  0x5E | 0100010000000000
+  0x5F | 0100010000000000
+  0x60 | 0100010000000000
+  0x61 | 0100010000000000
+  0x62 | 0100010000000000
+  0x63 | 0100010000000000
+  0x64 | 0100010000000000
+  0x65 | 0100010000000000
+  0x66 | 0100010000000000
+  0x67 | 0100010000000000
+  0x68 | 0100010000000000
+  0x69 | 0100010000000000
+  0x6A | 0100010000000000
+  0x6B | 0100010000000000
+  0x6C | 0100010000000000
+  0x6D | 0100010000000000
+  0x6E | 0100010000000000
+  0x6F | 0100010000000000
+  0x70 | 0100010000000000
+  0x71 | 0100010000000000
+  0x72 | 0100010000000000
+  0x73 | 0100010000000000
+  0x74 | 0100010000000000
+  0x75 | 0100010000000000
+  0x76 | 0100010000000000
+  0x77 | 0100010000000000
+  0x78 | 0100010000000000
+  0x79 | 0100010000000000
+  0x7A | 0100010000000000
+  0x7B | 0100010000000000
+  0x7C | 0100010000000000
+  0x7D | 0100010000000000
+  0x7E | 0100010000000000
+  0x7F | 1111000000000000
+  Ocupacao: 128 de 128 posicoes (2048 de 2048 bits). Carregado: 0x00 a 0x7F (carga finalizada).
+
+==================================================================================
+ TESTE 4.8
+==================================================================================
+> LOAD
+  MODO CPU (trabalho). Digite NORMAL para voltar ao painel.
+  LOAD: execucao interrompida, saidas desligadas, display apagado.
+  Memoria zerada (128 posicoes). Carga comeca em 0x00. Digite as instrucoes e END.
+> PULA 1
+  ERRO (linha rejeitada, memoria nao alterada): mnemonico desconhecido: 'PULA'.
+> READ 4
+  ERRO (linha rejeitada, memoria nao alterada): bomba inexistente: 4 (so existem as bombas 1, 2 e 3).
+> JMP 5
+  ERRO (linha rejeitada, memoria nao alterada): endereco sem 0x: '5' (enderecos sao em hexadecimal, ex.: 0x05).
+> JMP 0x80
+  ERRO (linha rejeitada, memoria nao alterada): endereco fora da faixa: 0x80 (a memoria vai de 0x00 a 0x7F).
+> CMP 1, 101
+  ERRO (linha rejeitada, memoria nao alterada): operando fora da faixa: 101 (n deve ser de 0 a 100).
+> WAIT 300
+  ERRO (linha rejeitada, memoria nao alterada): operando fora da faixa: 300 (t vai de 0 a 255, ou seja, ate 25,5 s).
+> HALT 1
+  ERRO (linha rejeitada, memoria nao alterada): excesso de operandos: HALT nao recebe operandos.
+> CMP 1, 30
+  0x00 | 1001010000011110   [OP=1001 X=01 R=00 VALOR=00011110] CMP 1, 30  gravada
+> HALT
+  0x01 | 1111000000000000   [OP=1111 X=00 R=00 VALOR=00000000] HALT  gravada
+> END
+  END: carga finalizada com 2 instrucao(oes), de 0x00 a 0x01. Use RUN (passo a passo) ou AUTO.
+> RUN
+  RUN: modo passo a passo a partir de 0x00. Envie STEP ou * para cada instrucao.
+> *
+  ERRO DE EXECUCAO em 0x00 (execucao interrompida, saidas desligadas): CMP sem leitura valida da bomba 1 (use READ ou INFO antes).
+> LOAD
+  LOAD: execucao interrompida, saidas desligadas, display apagado.
+  Memoria zerada (128 posicoes). Carga comeca em 0x00. Digite as instrucoes e END.
+> JL 0x01
+  0x00 | 1011000000000001   [OP=1011 X=00 R=00 VALOR=00000001] JL 0x01  gravada
+> HALT
+  0x01 | 1111000000000000   [OP=1111 X=00 R=00 VALOR=00000000] HALT  gravada
+> END
+  END: carga finalizada com 2 instrucao(oes), de 0x00 a 0x01. Use RUN (passo a passo) ou AUTO.
+> RUN
+  RUN: modo passo a passo a partir de 0x00. Envie STEP ou * para cada instrucao.
+> *
+  ERRO DE EXECUCAO em 0x00 (execucao interrompida, saidas desligadas): desvio condicional sem comparacao valida (use CMP antes).
+> LOAD
+  LOAD: execucao interrompida, saidas desligadas, display apagado.
+  Memoria zerada (128 posicoes). Carga comeca em 0x00. Digite as instrucoes e END.
+> READ 1
+  0x00 | 0001010000000000   [OP=0001 X=01 R=00 VALOR=00000000] READ 1  gravada
+> HALT
+  0x01 | 1111000000000000   [OP=1111 X=00 R=00 VALOR=00000000] HALT  gravada
+> END
+  END: carga finalizada com 2 instrucao(oes), de 0x00 a 0x01. Use RUN (passo a passo) ou AUTO.
+> GRAVAR 0x01 0000000000000000
+  TESTE: palavra em 0x01 trocada para 0000000000000000 (corrupcao proposital).
+> RUN
+  RUN: modo passo a passo a partir de 0x00. Envie STEP ou * para cada instrucao.
+> *
+  [0x00] IR=0001010000000000  READ 1
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=0% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x01
+> *
+  ERRO DE EXECUCAO em 0x01 (execucao interrompida, saidas desligadas): palavra invalida 0000000000000000 (opcode 0000 nao existe).
+> LOAD
+  LOAD: execucao interrompida, saidas desligadas, display apagado.
+  Memoria zerada (128 posicoes). Carga comeca em 0x00. Digite as instrucoes e END.
+> READ 1
+  0x00 | 0001010000000000   [OP=0001 X=01 R=00 VALOR=00000000] READ 1  gravada
+> JMP 0x05
+  0x01 | 1010000000000101   [OP=1010 X=00 R=00 VALOR=00000101] JMP 0x05  gravada
+> END
+  PENDENCIA: em 0x01 (JMP 0x05) o destino nao esta carregado.
+  END recusado: corrija as pendencias (a carga continua aberta) ou recomece com LOAD.
+> LOAD
+  LOAD: execucao interrompida, saidas desligadas, display apagado.
+  Memoria zerada (128 posicoes). Carga comeca em 0x00. Digite as instrucoes e END.
+> READ 1
+  0x00 | 0001010000000000   [OP=0001 X=01 R=00 VALOR=00000000] READ 1  gravada
+> END
+  END: carga finalizada com 1 instrucao(oes), de 0x00 a 0x00. Use RUN (passo a passo) ou AUTO.
+> RUN
+  RUN: modo passo a passo a partir de 0x00. Envie STEP ou * para cada instrucao.
+> *
+  [0x00] IR=0001010000000000  READ 1
+         ACC=+0 (00000000)  FLAGS: sem comparacao valida
+         NIVEL: B1=0% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x01
+> *
+  ERRO DE EXECUCAO em 0x01 (execucao interrompida, saidas desligadas): PC=0x01 aponta para posicao nao carregada (o programa passou do fim sem HALT).
+
+==================================================================================
+ TESTE 4.9
+==================================================================================
+> LOAD
+  MODO CPU (trabalho). Digite NORMAL para voltar ao painel.
+  LOAD: execucao interrompida, saidas desligadas, display apagado.
+  Memoria zerada (128 posicoes). Carga comeca em 0x00. Digite as instrucoes e END.
+> READ 1        ; 0x00 bomba 1
+  0x00 | 0001010000000000   [OP=0001 X=01 R=00 VALOR=00000000] READ 1  gravada
+> CMP 1, 30     ; 0x01
+  0x01 | 1001010000011110   [OP=1001 X=01 R=00 VALOR=00011110] CMP 1, 30  gravada
+> JL 0x06       ; 0x02 abaixo de 30% -> liga
+  0x02 | 1011000000000110   [OP=1011 X=00 R=00 VALOR=00000110] JL 0x06  gravada
+> CMP 1, 80     ; 0x03
+  0x03 | 1001010001010000   [OP=1001 X=01 R=00 VALOR=01010000] CMP 1, 80  gravada
+> JG 0x08       ; 0x04 acima de 80% -> desliga
+  0x04 | 1101000000001000   [OP=1101 X=00 R=00 VALOR=00001000] JG 0x08  gravada
+> JMP 0x09      ; 0x05 entre 30 e 80: mantem
+  0x05 | 1010000000001001   [OP=1010 X=00 R=00 VALOR=00001001] JMP 0x09  gravada
+> ON 1          ; 0x06
+  0x06 | 0011010000000000   [OP=0011 X=01 R=00 VALOR=00000000] ON 1  gravada
+> JMP 0x09      ; 0x07
+  0x07 | 1010000000001001   [OP=1010 X=00 R=00 VALOR=00001001] JMP 0x09  gravada
+> OFF 1         ; 0x08
+  0x08 | 0100010000000000   [OP=0100 X=01 R=00 VALOR=00000000] OFF 1  gravada
+> READ 2        ; 0x09 bomba 2
+  0x09 | 0001100000000000   [OP=0001 X=10 R=00 VALOR=00000000] READ 2  gravada
+> CMP 2, 30     ; 0x0A
+  0x0A | 1001100000011110   [OP=1001 X=10 R=00 VALOR=00011110] CMP 2, 30  gravada
+> JL 0x0F       ; 0x0B
+  0x0B | 1011000000001111   [OP=1011 X=00 R=00 VALOR=00001111] JL 0x0F  gravada
+> CMP 2, 80     ; 0x0C
+  0x0C | 1001100001010000   [OP=1001 X=10 R=00 VALOR=01010000] CMP 2, 80  gravada
+> JG 0x11       ; 0x0D
+  0x0D | 1101000000010001   [OP=1101 X=00 R=00 VALOR=00010001] JG 0x11  gravada
+> JMP 0x12      ; 0x0E
+  0x0E | 1010000000010010   [OP=1010 X=00 R=00 VALOR=00010010] JMP 0x12  gravada
+> ON 2          ; 0x0F
+  0x0F | 0011100000000000   [OP=0011 X=10 R=00 VALOR=00000000] ON 2  gravada
+> JMP 0x12      ; 0x10
+  0x10 | 1010000000010010   [OP=1010 X=00 R=00 VALOR=00010010] JMP 0x12  gravada
+> OFF 2         ; 0x11
+  0x11 | 0100100000000000   [OP=0100 X=10 R=00 VALOR=00000000] OFF 2  gravada
+> READ 3        ; 0x12 bomba 3
+  0x12 | 0001110000000000   [OP=0001 X=11 R=00 VALOR=00000000] READ 3  gravada
+> CMP 3, 30     ; 0x13
+  0x13 | 1001110000011110   [OP=1001 X=11 R=00 VALOR=00011110] CMP 3, 30  gravada
+> JL 0x18       ; 0x14
+  0x14 | 1011000000011000   [OP=1011 X=00 R=00 VALOR=00011000] JL 0x18  gravada
+> CMP 3, 80     ; 0x15
+  0x15 | 1001110001010000   [OP=1001 X=11 R=00 VALOR=01010000] CMP 3, 80  gravada
+> JG 0x1A       ; 0x16
+  0x16 | 1101000000011010   [OP=1101 X=00 R=00 VALOR=00011010] JG 0x1A  gravada
+> JMP 0x1B      ; 0x17
+  0x17 | 1010000000011011   [OP=1010 X=00 R=00 VALOR=00011011] JMP 0x1B  gravada
+> ON 3          ; 0x18
+  0x18 | 0011110000000000   [OP=0011 X=11 R=00 VALOR=00000000] ON 3  gravada
+> JMP 0x1B      ; 0x19
+  0x19 | 1010000000011011   [OP=1010 X=00 R=00 VALOR=00011011] JMP 0x1B  gravada
+> OFF 3         ; 0x1A
+  0x1A | 0100110000000000   [OP=0100 X=11 R=00 VALOR=00000000] OFF 3  gravada
+> WAIT 5        ; 0x1B espera 0,5 s
+  0x1B | 1110000000000101   [OP=1110 X=00 R=00 VALOR=00000101] WAIT 5  gravada
+> JMP 0x00      ; 0x1C repete
+  0x1C | 1010000000000000   [OP=1010 X=00 R=00 VALOR=00000000] JMP 0x00  gravada
+> END
+  END: carga finalizada com 29 instrucao(oes), de 0x00 a 0x1C. Use RUN (passo a passo) ou AUTO.
+> AUTO
+  AUTO: execucao continua a partir de 0x00 (STOP cancela).
+  [0x00] IR=0001010000000000  READ 1
+         ACC=+19 (00010011)  FLAGS: sem comparacao valida
+         NIVEL: B1=19% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x01
+  [0x01] IR=1001010000011110  CMP 1, 30
+         ACC=-11 (11110101)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=19% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x02
+  [0x02] IR=1011000000000110  JL 0x06
+         ACC=-11 (11110101)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=19% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x06
+  [0x06] IR=0011010000000000  ON 1
+         ACC=-11 (11110101)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=19% B2=--- B3=---
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x07
+  [0x07] IR=1010000000001001  JMP 0x09
+         ACC=-11 (11110101)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=19% B2=--- B3=---
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x09
+  [0x09] IR=0001100000000000  READ 2
+         ACC=+50 (00110010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=19% B2=50% B3=---
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x0A
+  [0x0A] IR=1001100000011110  CMP 2, 30
+         ACC=+20 (00010100)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=19% B2=50% B3=---
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x0B
+  [0x0B] IR=1011000000001111  JL 0x0F
+         ACC=+20 (00010100)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=19% B2=50% B3=---
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x0C
+  [0x0C] IR=1001100001010000  CMP 2, 80
+         ACC=-30 (11100010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=19% B2=50% B3=---
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x0D
+  [0x0D] IR=1101000000010001  JG 0x11
+         ACC=-30 (11100010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=19% B2=50% B3=---
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x0E
+  [0x0E] IR=1010000000010010  JMP 0x12
+         ACC=-30 (11100010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=19% B2=50% B3=---
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x12
+  [0x12] IR=0001110000000000  READ 3
+         ACC=+100 (01100100)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=19% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x13
+  [0x13] IR=1001110000011110  CMP 3, 30
+         ACC=+70 (01000110)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=19% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x14
+  [0x14] IR=1011000000011000  JL 0x18
+         ACC=+70 (01000110)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=19% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x15
+  [0x15] IR=1001110001010000  CMP 3, 80
+         ACC=+20 (00010100)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=19% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x16
+  [0x16] IR=1101000000011010  JG 0x1A
+         ACC=+20 (00010100)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=19% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x1A
+  [0x1A] IR=0100110000000000  OFF 3
+         ACC=+20 (00010100)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=19% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x1B
+  [0x1B] IR=1110000000000101  WAIT 5
+         ACC=+20 (00010100)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=19% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x1C  (WAIT de 500 ms em andamento)
+  WAIT concluido.
+  [0x1C] IR=1010000000000000  JMP 0x00
+         ACC=+20 (00010100)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=19% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x00
+  [0x00] IR=0001010000000000  READ 1
+         ACC=+19 (00010011)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=19% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x01
+  [0x01] IR=1001010000011110  CMP 1, 30
+         ACC=-11 (11110101)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=19% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x02
+  [0x02] IR=1011000000000110  JL 0x06
+         ACC=-11 (11110101)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=19% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x06
+  [0x06] IR=0011010000000000  ON 1
+         ACC=-11 (11110101)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=19% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x07
+  [0x07] IR=1010000000001001  JMP 0x09
+         ACC=-11 (11110101)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=19% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x09
+  [0x09] IR=0001100000000000  READ 2
+         ACC=+50 (00110010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=19% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x0A
+  [0x0A] IR=1001100000011110  CMP 2, 30
+         ACC=+20 (00010100)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=19% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x0B
+  [0x0B] IR=1011000000001111  JL 0x0F
+         ACC=+20 (00010100)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=19% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x0C
+  [0x0C] IR=1001100001010000  CMP 2, 80
+         ACC=-30 (11100010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=19% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x0D
+  [0x0D] IR=1101000000010001  JG 0x11
+         ACC=-30 (11100010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=19% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x0E
+  [0x0E] IR=1010000000010010  JMP 0x12
+         ACC=-30 (11100010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=19% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x12
+  [0x12] IR=0001110000000000  READ 3
+         ACC=+100 (01100100)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=19% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x13
+  [0x13] IR=1001110000011110  CMP 3, 30
+         ACC=+70 (01000110)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=19% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x14
+  [0x14] IR=1011000000011000  JL 0x18
+         ACC=+70 (01000110)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=19% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x15
+  [0x15] IR=1001110001010000  CMP 3, 80
+         ACC=+20 (00010100)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=19% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x16
+  [0x16] IR=1101000000011010  JG 0x1A
+         ACC=+20 (00010100)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=19% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x1A
+  [0x1A] IR=0100110000000000  OFF 3
+         ACC=+20 (00010100)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=19% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x1B
+  [0x1B] IR=1110000000000101  WAIT 5
+         ACC=+20 (00010100)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=19% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x1C  (WAIT de 500 ms em andamento)
+#mark ---- STATUS depois da 1a volta (B1=19% B2=50% B3=100%) ----
+> STATUS
+  ---- STATUS ----
+  Modo: AUTOMATICO (AUTO) | WAIT em andamento, faltam 305 ms
+  Memoria: 29 de 128 posicoes ocupadas (0x00 a 0x1C), carga finalizada
+  PC=0x1C  IR=1110000000000101
+  ACC=+20 (00010100)  FLAGS: L=0 Z=0 G=1
+  NIVEL: B1=19% B2=50% B3=100%
+  SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+  WAIT concluido.
+  [0x1C] IR=1010000000000000  JMP 0x00
+         ACC=+20 (00010100)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=19% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x00
+  [0x00] IR=0001010000000000  READ 1
+         ACC=+50 (00110010)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=50% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x01
+  [0x01] IR=1001010000011110  CMP 1, 30
+         ACC=+20 (00010100)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=50% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x02
+  [0x02] IR=1011000000000110  JL 0x06
+         ACC=+20 (00010100)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=50% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x03
+  [0x03] IR=1001010001010000  CMP 1, 80
+         ACC=-30 (11100010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=50% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x04
+  [0x04] IR=1101000000001000  JG 0x08
+         ACC=-30 (11100010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=50% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x05
+  [0x05] IR=1010000000001001  JMP 0x09
+         ACC=-30 (11100010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=50% B2=50% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x09
+  [0x09] IR=0001100000000000  READ 2
+         ACC=+9 (00001001)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=50% B2=9% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x0A
+  [0x0A] IR=1001100000011110  CMP 2, 30
+         ACC=-21 (11101011)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=50% B2=9% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x0B
+  [0x0B] IR=1011000000001111  JL 0x0F
+         ACC=-21 (11101011)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=50% B2=9% B3=100%
+         SAIDAS: bombas=100 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x0F
+  [0x0F] IR=0011100000000000  ON 2
+         ACC=-21 (11101011)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=50% B2=9% B3=100%
+         SAIDAS: bombas=110 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x10
+  [0x10] IR=1010000000010010  JMP 0x12
+         ACC=-21 (11101011)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=50% B2=9% B3=100%
+         SAIDAS: bombas=110 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x12
+  [0x12] IR=0001110000000000  READ 3
+         ACC=+50 (00110010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=50% B2=9% B3=50%
+         SAIDAS: bombas=110 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x13
+  [0x13] IR=1001110000011110  CMP 3, 30
+         ACC=+20 (00010100)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=50% B2=9% B3=50%
+         SAIDAS: bombas=110 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x14
+  [0x14] IR=1011000000011000  JL 0x18
+         ACC=+20 (00010100)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=50% B2=9% B3=50%
+         SAIDAS: bombas=110 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x15
+  [0x15] IR=1001110001010000  CMP 3, 80
+         ACC=-30 (11100010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=50% B2=9% B3=50%
+         SAIDAS: bombas=110 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x16
+  [0x16] IR=1101000000011010  JG 0x1A
+         ACC=-30 (11100010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=50% B2=9% B3=50%
+         SAIDAS: bombas=110 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x17
+  [0x17] IR=1010000000011011  JMP 0x1B
+         ACC=-30 (11100010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=50% B2=9% B3=50%
+         SAIDAS: bombas=110 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x1B
+  [0x1B] IR=1110000000000101  WAIT 5
+         ACC=-30 (11100010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=50% B2=9% B3=50%
+         SAIDAS: bombas=110 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x1C  (WAIT de 500 ms em andamento)
+#mark ---- STATUS com B1=50% (mantem ligada) B2=9% (liga) B3=50% (mantem desligada) ----
+> STATUS
+  ---- STATUS ----
+  Modo: AUTOMATICO (AUTO) | WAIT em andamento, faltam 93 ms
+  Memoria: 29 de 128 posicoes ocupadas (0x00 a 0x1C), carga finalizada
+  PC=0x1C  IR=1110000000000101
+  ACC=-30 (11100010)  FLAGS: L=1 Z=0 G=0
+  NIVEL: B1=50% B2=9% B3=50%
+  SAIDAS: bombas=110 preventivo=000 corretivo=000 buzzer=0 display=apagado
+  WAIT concluido.
+  [0x1C] IR=1010000000000000  JMP 0x00
+         ACC=-30 (11100010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=50% B2=9% B3=50%
+         SAIDAS: bombas=110 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x00
+  [0x00] IR=0001010000000000  READ 1
+         ACC=+89 (01011001)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=110 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x01
+  [0x01] IR=1001010000011110  CMP 1, 30
+         ACC=+59 (00111011)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=110 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x02
+  [0x02] IR=1011000000000110  JL 0x06
+         ACC=+59 (00111011)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=110 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x03
+  [0x03] IR=1001010001010000  CMP 1, 80
+         ACC=+9 (00001001)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=110 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x04
+  [0x04] IR=1101000000001000  JG 0x08
+         ACC=+9 (00001001)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=110 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x08
+  [0x08] IR=0100010000000000  OFF 1
+         ACC=+9 (00001001)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x09
+  [0x09] IR=0001100000000000  READ 2
+         ACC=+9 (00001001)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x0A
+  [0x0A] IR=1001100000011110  CMP 2, 30
+         ACC=-21 (11101011)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x0B
+  [0x0B] IR=1011000000001111  JL 0x0F
+         ACC=-21 (11101011)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x0F
+  [0x0F] IR=0011100000000000  ON 2
+         ACC=-21 (11101011)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x10
+  [0x10] IR=1010000000010010  JMP 0x12
+         ACC=-21 (11101011)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x12
+  [0x12] IR=0001110000000000  READ 3
+         ACC=+50 (00110010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x13
+  [0x13] IR=1001110000011110  CMP 3, 30
+         ACC=+20 (00010100)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x14
+  [0x14] IR=1011000000011000  JL 0x18
+         ACC=+20 (00010100)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x15
+  [0x15] IR=1001110001010000  CMP 3, 80
+         ACC=-30 (11100010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x16
+  [0x16] IR=1101000000011010  JG 0x1A
+         ACC=-30 (11100010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x17
+  [0x17] IR=1010000000011011  JMP 0x1B
+         ACC=-30 (11100010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x1B
+  [0x1B] IR=1110000000000101  WAIT 5
+         ACC=-30 (11100010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x1C  (WAIT de 500 ms em andamento)
+  WAIT concluido.
+  [0x1C] IR=1010000000000000  JMP 0x00
+         ACC=-30 (11100010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x00
+  [0x00] IR=0001010000000000  READ 1
+         ACC=+89 (01011001)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x01
+  [0x01] IR=1001010000011110  CMP 1, 30
+         ACC=+59 (00111011)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x02
+  [0x02] IR=1011000000000110  JL 0x06
+         ACC=+59 (00111011)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x03
+  [0x03] IR=1001010001010000  CMP 1, 80
+         ACC=+9 (00001001)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x04
+  [0x04] IR=1101000000001000  JG 0x08
+         ACC=+9 (00001001)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x08
+  [0x08] IR=0100010000000000  OFF 1
+         ACC=+9 (00001001)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x09
+  [0x09] IR=0001100000000000  READ 2
+         ACC=+9 (00001001)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x0A
+  [0x0A] IR=1001100000011110  CMP 2, 30
+         ACC=-21 (11101011)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x0B
+  [0x0B] IR=1011000000001111  JL 0x0F
+         ACC=-21 (11101011)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x0F
+  [0x0F] IR=0011100000000000  ON 2
+         ACC=-21 (11101011)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x10
+  [0x10] IR=1010000000010010  JMP 0x12
+         ACC=-21 (11101011)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x12
+  [0x12] IR=0001110000000000  READ 3
+         ACC=+50 (00110010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x13
+  [0x13] IR=1001110000011110  CMP 3, 30
+         ACC=+20 (00010100)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x14
+  [0x14] IR=1011000000011000  JL 0x18
+         ACC=+20 (00010100)  FLAGS: L=0 Z=0 G=1
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x15
+  [0x15] IR=1001110001010000  CMP 3, 80
+         ACC=-30 (11100010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x16
+  [0x16] IR=1101000000011010  JG 0x1A
+         ACC=-30 (11100010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x17
+  [0x17] IR=1010000000011011  JMP 0x1B
+         ACC=-30 (11100010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x1B
+  [0x1B] IR=1110000000000101  WAIT 5
+         ACC=-30 (11100010)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=89% B2=9% B3=50%
+         SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x1C  (WAIT de 500 ms em andamento)
+#mark ---- STATUS com B1=89% (acima de 80: desliga) ----
+> STATUS
+  ---- STATUS ----
+  Modo: AUTOMATICO (AUTO) | WAIT em andamento, faltam 399 ms
+  Memoria: 29 de 128 posicoes ocupadas (0x00 a 0x1C), carga finalizada
+  PC=0x1C  IR=1110000000000101
+  ACC=-30 (11100010)  FLAGS: L=1 Z=0 G=0
+  NIVEL: B1=89% B2=9% B3=50%
+  SAIDAS: bombas=010 preventivo=000 corretivo=000 buzzer=0 display=apagado
+> STOP
+  STOP: execucao cancelada e saidas desligadas. Use RUN ou AUTO para recomecar.
+> STATUS
+  ---- STATUS ----
+  Modo: PARADO (STOP)
+  Memoria: 29 de 128 posicoes ocupadas (0x00 a 0x1C), carga finalizada
+  PC=0x1C  IR=1110000000000101
+  ACC=-30 (11100010)  FLAGS: L=1 Z=0 G=0
+  NIVEL: B1=89% B2=9% B3=50%
+  SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+
+==================================================================================
+ MODO MANUTENCAO (testes M1 a M9)
+==================================================================================
+   #HW C1=111000 C2=111111 C3=100000 avisos=010 buzzer(pino -1)=mudo
+   #LCD | F1    F2    F3 |
+   #LCD | 50%  100%   18%|
+> MANUTENCAO
+
+  ================= MODO MANUTENCAO =================
+  Tempo real PAUSADO: os potenciometros nao mexem mais no painel
+  e o Serial so responde ao que voce digitar.
+  O painel ficou congelado como estava. Agora quem manda e voce.
+  Cada instrucao vira uma palavra de 16 bits e e executada na hora.
+  Ex.: SET 2, 50 | LED 1, 4 | AVISO 3 | BEEP 5 | ALARME | CLRALL
+  AJUDA = lista completa | ESTADO = como esta o painel | SAIR = volta ao tempo real
+  ---- ESTADO DO PAINEL (MANUTENCAO) ----
+  LEDs da esquerda para a direita = LED 1 (verde de baixo) ate LED 6 (vermelho de cima)
+  Coluna 1 (pinos 22-27): 111000  3 de 6  nivel=50%  aviso(pino 46)=0
+  Coluna 2 (pinos 30-35): 111111  6 de 6  nivel=100%  aviso(pino 47)=1
+  Coluna 3 (pinos 38-43): 100000  1 de 6  nivel=18%  aviso(pino 48)=0
+  Buzzer (pino 49): BUZON=0 BEEP=0 ALARME=0
+   #HW C1=111000 C2=111111 C3=100000 avisos=010 buzzer(pino -1)=mudo
+   #LCD |MODO MANUTENCAO |
+   #LCD | 50%  100%   18%|
+   #HW C1=111000 C2=111111 C3=100000 avisos=010 buzzer(pino -1)=mudo
+   #LCD |MODO MANUTENCAO |
+   #LCD | 50%  100%   18%|
+> SET 2, 50
+  MANUT | 0001100000110010   [OP=0001 C=10 R=00 VALOR=00110010] SET 2, 50
+  -> coluna 2 em 50%: 3 de 6 LEDs acesos
+     PAINEL: C1=111000 C2=111000 C3=100000 | avisos=000 | buzzer=0 | alarme=0
+> LED 1, 4
+  MANUT | 0010010000000100   [OP=0010 C=01 R=00 VALOR=00000100] LED 1, 4
+  -> LED 4 da coluna 1 (pino 25, amarelo) aceso
+     PAINEL: C1=111100 C2=111000 C3=100000 | avisos=000 | buzzer=0 | alarme=0
+> LEDOFF 1 1
+  MANUT | 0011010000000001   [OP=0011 C=01 R=00 VALOR=00000001] LEDOFF 1, 1
+  -> LED 1 da coluna 1 (pino 22, verde) apagado
+     PAINEL: C1=011100 C2=111000 C3=100000 | avisos=000 | buzzer=0 | alarme=0
+> FILL 3
+  MANUT | 0100110000000000   [OP=0100 C=11 R=00 VALOR=00000000] FILL 3
+  -> coluna 3 inteira acesa
+     PAINEL: C1=011100 C2=111000 C3=111111 | avisos=000 | buzzer=0 | alarme=0
+> CLR 3
+  MANUT | 0101110000000000   [OP=0101 C=11 R=00 VALOR=00000000] CLR 3
+  -> coluna 3 e o aviso dela apagados
+     PAINEL: C1=011100 C2=111000 C3=000000 | avisos=000 | buzzer=0 | alarme=0
+> AVISO 3
+  MANUT | 0110110000000000   [OP=0110 C=11 R=00 VALOR=00000000] AVISO 3
+  -> aviso 'cheia' 3 (pino 48) aceso
+     PAINEL: C1=011100 C2=111000 C3=000000 | avisos=001 | buzzer=0 | alarme=0
+> AVISOFF 3
+  MANUT | 0111110000000000   [OP=0111 C=11 R=00 VALOR=00000000] AVISOFF 3
+  -> aviso 'cheia' 3 (pino 48) apagado
+     PAINEL: C1=011100 C2=111000 C3=000000 | avisos=000 | buzzer=0 | alarme=0
+> BEEP 5
+  MANUT | 1010000000000101   [OP=1010 C=00 R=00 VALOR=00000101] BEEP 5
+  -> bipe de 500 ms (o Serial continua respondendo)
+     PAINEL: C1=011100 C2=111000 C3=000000 | avisos=000 | buzzer=1 | alarme=0
+   #HW C1=011100 C2=111000 C3=000000 avisos=000 buzzer(pino 49)=SOM
+   #LCD |MODO MANUTENCAO |
+   #LCD |MAN    50%  MAN |
+   #HW C1=011100 C2=111000 C3=000000 avisos=000 buzzer(pino -1)=mudo
+   #LCD |MODO MANUTENCAO |
+   #LCD |MAN    50%  MAN |
+> BUZON
+  MANUT | 1000000000000000   [OP=1000 C=00 R=00 VALOR=00000000] BUZON
+  -> buzzer (pino 49) ligado direto. BUZOFF desliga.
+     PAINEL: C1=011100 C2=111000 C3=000000 | avisos=000 | buzzer=1 | alarme=0
+   #HW C1=011100 C2=111000 C3=000000 avisos=000 buzzer(pino 49)=SOM
+   #LCD |MODO MANUTENCAO |
+   #LCD |MAN    50%  MAN |
+> BUZOFF
+  MANUT | 1001000000000000   [OP=1001 C=00 R=00 VALOR=00000000] BUZOFF
+  -> buzzer silenciado (BUZON, BEEP e ALARME desligados)
+     PAINEL: C1=011100 C2=111000 C3=000000 | avisos=000 | buzzer=0 | alarme=0
+> SET 1, 100
+  MANUT | 0001010001100100   [OP=0001 C=01 R=00 VALOR=01100100] SET 1, 100
+  -> coluna 1 em 100%: 6 de 6 LEDs acesos, aviso aceso
+     PAINEL: C1=111111 C2=111000 C3=000000 | avisos=100 | buzzer=0 | alarme=0
+> SET 2, 100
+  MANUT | 0001100001100100   [OP=0001 C=10 R=00 VALOR=01100100] SET 2, 100
+  -> coluna 2 em 100%: 6 de 6 LEDs acesos, aviso aceso
+     PAINEL: C1=111111 C2=111111 C3=000000 | avisos=110 | buzzer=0 | alarme=0
+> SET 3, 100
+  MANUT | 0001110001100100   [OP=0001 C=11 R=00 VALOR=01100100] SET 3, 100
+  -> coluna 3 em 100%: 6 de 6 LEDs acesos, aviso aceso | as 3 em 100%: ALARME (avisos piscam + buzzer)
+     PAINEL: C1=111111 C2=111111 C3=111111 | avisos=111 | buzzer=0 | alarme=1
+   #HW C1=111111 C2=111111 C3=111111 avisos=111 buzzer(pino 49)=SOM
+   #LCD |MANUTENCAO  ALRM|
+   #LCD |100%  100%  100%|
+   #HW C1=111111 C2=111111 C3=111111 avisos=000 buzzer(pino -1)=mudo
+   #LCD |MANUTENCAO  ALRM|
+   #LCD |100%  100%  100%|
+> BUZOFF
+  MANUT | 1001000000000000   [OP=1001 C=00 R=00 VALOR=00000000] BUZOFF
+  -> buzzer silenciado (BUZON, BEEP e ALARME desligados)
+     PAINEL: C1=111111 C2=111111 C3=111111 | avisos=111 | buzzer=0 | alarme=0
+   #HW C1=111111 C2=111111 C3=111111 avisos=111 buzzer(pino -1)=mudo
+   #LCD |MANUTENCAO  ALRM|
+   #LCD |100%  100%  100%|
+> READ 1
+  MANUT | 1100010000000000   [OP=1100 C=01 R=00 VALOR=00000000] READ 1
+  -> A0 = 0 de 1023 -> 0% (so leitura: o painel nao muda. Para mostrar, use SET 1, 0)
+     PAINEL: C1=111111 C2=111111 C3=111111 | avisos=111 | buzzer=0 | alarme=0
+> ALL
+  MANUT | 1101000000000000   [OP=1101 C=00 R=00 VALOR=00000000] ALL
+  -> os 21 LEDs acesos (18 das colunas + 3 avisos)
+     PAINEL: C1=111111 C2=111111 C3=111111 | avisos=111 | buzzer=0 | alarme=0
+   #HW C1=111111 C2=111111 C3=111111 avisos=111 buzzer(pino -1)=mudo
+   #LCD |MODO MANUTENCAO |
+   #LCD |MAN   MAN   MAN |
+> CLRALL
+  MANUT | 1110000000000000   [OP=1110 C=00 R=00 VALOR=00000000] CLRALL
+  -> painel todo apagado e buzzer silenciado
+     PAINEL: C1=000000 C2=000000 C3=000000 | avisos=000 | buzzer=0 | alarme=0
+> ESTADO
+  ---- ESTADO DO PAINEL (MANUTENCAO) ----
+  LEDs da esquerda para a direita = LED 1 (verde de baixo) ate LED 6 (vermelho de cima)
+  Coluna 1 (pinos 22-27): 000000  0 de 6  manual  aviso(pino 46)=0
+  Coluna 2 (pinos 30-35): 000000  0 de 6  manual  aviso(pino 47)=0
+  Coluna 3 (pinos 38-43): 000000  0 de 6  manual  aviso(pino 48)=0
+  Buzzer (pino 49): BUZON=0 BEEP=0 ALARME=0
+> ALARME
+  MANUT | 1011000000000000   [OP=1011 C=00 R=00 VALOR=00000000] ALARME
+  -> ALARME das 3 fileiras cheias: avisos piscando e buzzer apitando. BUZOFF para.
+     PAINEL: C1=000000 C2=000000 C3=000000 | avisos=000 | buzzer=0 | alarme=1
+   #HW C1=000000 C2=000000 C3=000000 avisos=111 buzzer(pino 49)=SOM
+   #LCD |MANUTENCAO  ALRM|
+   #LCD |MAN   MAN   MAN |
+> CLRALL
+  MANUT | 1110000000000000   [OP=1110 C=00 R=00 VALOR=00000000] CLRALL
+  -> painel todo apagado e buzzer silenciado
+     PAINEL: C1=000000 C2=000000 C3=000000 | avisos=000 | buzzer=0 | alarme=0
+> ; erros
+  (linha vazia ou so comentario: ignorada, nenhuma posicao ocupada)
+> SET 4, 50
+  ERRO (instrucao rejeitada, o painel nao mudou): valor invalido para coluna: '4' (use 1 a 3).
+> SET 1, 101
+  ERRO (instrucao rejeitada, o painel nao mudou): valor invalido para percentual n: '101' (use 0 a 100).
+> SET 1
+  ERRO (instrucao rejeitada, o painel nao mudou): SET precisa de 2 operandos: SET c, n (coluna 1 a 3, n de 0 a 100).
+> LED 2, 7
+  ERRO (instrucao rejeitada, o painel nao mudou): valor invalido para LED: '7' (use 1 a 6).
+> LED 2, 0
+  ERRO (instrucao rejeitada, o painel nao mudou): valor invalido para LED: '0' (use 1 a 6).
+> FILL
+  ERRO (instrucao rejeitada, o painel nao mudou): FILL precisa de 1 operando: a coluna (1, 2 ou 3).
+> BEEP 0
+  ERRO (instrucao rejeitada, o painel nao mudou): valor invalido para tempo t: '0' (use 1 a 255).
+> BEEP 256
+  ERRO (instrucao rejeitada, o painel nao mudou): valor invalido para tempo t: '256' (use 1 a 255).
+> BUZON 1
+  ERRO (instrucao rejeitada, o painel nao mudou): BUZON nao recebe operandos.
+> XYZ 1
+  ERRO (instrucao rejeitada, o painel nao mudou): instrucao de manutencao desconhecida: 'XYZ'. Digite AJUDA (ou SAIR para voltar ao tempo real).
+> SET 1, 50 9
+  ERRO (instrucao rejeitada, o painel nao mudou): excesso de operandos.
+> SET 1,50
+  MANUT | 0001010000110010   [OP=0001 C=01 R=00 VALOR=00110010] SET 1, 50
+  -> coluna 1 em 50%: 3 de 6 LEDs acesos
+     PAINEL: C1=111000 C2=000000 C3=000000 | avisos=000 | buzzer=0 | alarme=0
+> set 3 17
+  MANUT | 0001110000010001   [OP=0001 C=11 R=00 VALOR=00010001] SET 3, 17
+  -> coluna 3 em 17%: 1 de 6 LEDs acesos
+     PAINEL: C1=111000 C2=000000 C3=100000 | avisos=000 | buzzer=0 | alarme=0
+   #HW C1=111000 C2=000000 C3=100000 avisos=000 buzzer(pino -1)=mudo
+   #LCD |MODO MANUTENCAO |
+   #LCD |MAN   MAN   MAN |
+> STATUS
+  ---- ESTADO DO PAINEL (MANUTENCAO) ----
+  LEDs da esquerda para a direita = LED 1 (verde de baixo) ate LED 6 (vermelho de cima)
+  Coluna 1 (pinos 22-27): 111000  3 de 6  nivel=50%  aviso(pino 46)=0
+  Coluna 2 (pinos 30-35): 000000  0 de 6  manual  aviso(pino 47)=0
+  Coluna 3 (pinos 38-43): 100000  1 de 6  nivel=17%  aviso(pino 48)=0
+  Buzzer (pino 49): BUZON=0 BEEP=0 ALARME=0
+> AJUDA
+  INSTRUCOES DE MANUTENCAO  (c = coluna 1 a 3 | l = LED 1 a 6, de baixo para cima
+                             n = 0 a 100 | t = 1 a 255, em unidades de 100 ms)
+    SET c, n     coluna c mostra n% (mesma regra do tempo real; 100% acende o aviso)
+    LED c, l     acende o LED l da coluna c     LEDOFF c, l  apaga o LED l da coluna c
+    FILL c       acende a coluna inteira        CLR c        apaga a coluna e o aviso dela
+    AVISO c      acende o aviso 'cheia' de c    AVISOFF c    apaga o aviso de c
+    BUZON        buzzer ligado direto           BUZOFF       silencia (buzzer, bipe e alarme)
+    BEEP t       bipe de t x 100 ms             ALARME       simula as 3 cheias (pisca + apita)
+    READ c       le o potenciometro da coluna c uma vez (o painel nao muda)
+    ALL          acende os 21 LEDs              CLRALL       apaga tudo e silencia
+    TESTE        teste de montagem (enche as colunas, acende os avisos, bip)
+  ESTADO mostra o painel | SAIR (ou NORMAL) volta ao tempo real | LOAD, RUN... vao para o modo CPU
+  A virgula e opcional: SET 2, 50 e SET 2 50 valem igual. ';' comeca comentario.
+   #HW C1=111000 C2=000000 C3=100000 avisos=000 buzzer(pino -1)=mudo
+   #LCD |MODO MANUTENCAO |
+   #LCD | 50%  MAN    17%|
+> SAIR
+  MODO NORMAL: painel em tempo real. O programa da CPU continua na memoria.
+  Digite MANUTENCAO para pausar o tempo real e controlar o painel.
+   #HW C1=000000 C2=111111 C3=100000 avisos=010 buzzer(pino -1)=mudo
+   #LCD | F1    F2    F3 |
+   #LCD |  0%  100%   18%|
+
+==================================================================================
+ MODO MANUTENCAO - TESTE M10 (entrar na manutencao com a CPU rodando e voltar)
+==================================================================================
+> LOAD
+  MODO CPU (trabalho). Digite NORMAL para voltar ao painel.
+  LOAD: execucao interrompida, saidas desligadas, display apagado.
+  Memoria zerada (128 posicoes). Carga comeca em 0x00. Digite as instrucoes e END.
+> READ 1        ; le o reservatorio 1
+  0x00 | 0001010000000000   [OP=0001 X=01 R=00 VALOR=00000000] READ 1  gravada
+> CMP 1, 30
+  0x01 | 1001010000011110   [OP=1001 X=01 R=00 VALOR=00011110] CMP 1, 30  gravada
+> JL 0x05
+  0x02 | 1011000000000101   [OP=1011 X=00 R=00 VALOR=00000101] JL 0x05  gravada
+> ON 2
+  0x03 | 0011100000000000   [OP=0011 X=10 R=00 VALOR=00000000] ON 2  gravada
+> HALT
+  0x04 | 1111000000000000   [OP=1111 X=00 R=00 VALOR=00000000] HALT  gravada
+> INFO 1
+  0x05 | 0010010000000000   [OP=0010 X=01 R=00 VALOR=00000000] INFO 1  gravada
+> ALARM 2
+  0x06 | 0111100000000000   [OP=0111 X=10 R=00 VALOR=00000000] ALARM 2  gravada
+> HALT
+  0x07 | 1111000000000000   [OP=1111 X=00 R=00 VALOR=00000000] HALT  gravada
+> END
+  END: carga finalizada com 8 instrucao(oes), de 0x00 a 0x07. Use RUN (passo a passo) ou AUTO.
+> RUN
+  RUN: modo passo a passo a partir de 0x00. Envie STEP ou * para cada instrucao.
+> *
+  [0x00] IR=0001010000000000  READ 1
+         ACC=+19 (00010011)  FLAGS: sem comparacao valida
+         NIVEL: B1=19% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x01
+> *
+  [0x01] IR=1001010000011110  CMP 1, 30
+         ACC=-11 (11110101)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=19% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x02
+> *
+  [0x02] IR=1011000000000101  JL 0x05
+         ACC=-11 (11110101)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=19% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x05
+> *
+  INFO: bomba 1 = 19% -> digito 2 no display (LCD)
+  [0x05] IR=0010010000000000  INFO 1
+         ACC=+19 (00010011)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=19% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=2
+         PROXIMO PC=0x06
+> *
+  ALARME CORRETIVO: bomba 2 (buzzer ligado)
+  [0x06] IR=0111100000000000  ALARM 2
+         ACC=+19 (00010011)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=19% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=010 buzzer=1 display=2
+         PROXIMO PC=0x07
+> STATUS
+  ---- STATUS ----
+  Modo: PASSO A PASSO (RUN)
+  Memoria: 8 de 128 posicoes ocupadas (0x00 a 0x07), carga finalizada
+  PC=0x07  IR=0111100000000000
+  ACC=+19 (00010011)  FLAGS: L=1 Z=0 G=0
+  NIVEL: B1=19% B2=--- B3=---
+  SAIDAS: bombas=000 preventivo=000 corretivo=010 buzzer=1 display=2
+> MEM 0x00 0x08
+  END  | PALAVRA BINARIA (W = 16 bits)
+  -----+---------------------------
+  0x00 | 0001010000000000
+  0x01 | 1001010000011110
+  0x02 | 1011000000000101
+  0x03 | 0011100000000000
+  0x04 | 1111000000000000
+  0x05 | 0010010000000000
+  0x06 | 0111100000000000
+  0x07 | 1111000000000000
+  0x08 | 0000000000000000
+  Ocupacao: 8 de 128 posicoes (128 de 2048 bits). Carregado: 0x00 a 0x07 (carga finalizada).
+> MANUTENCAO
+
+  ================= MODO MANUTENCAO =================
+  Tempo real PAUSADO: os potenciometros nao mexem mais no painel
+  e o Serial so responde ao que voce digitar.
+  Cada instrucao vira uma palavra de 16 bits e e executada na hora.
+  Ex.: SET 2, 50 | LED 1, 4 | AVISO 3 | BEEP 5 | ALARME | CLRALL
+  AJUDA = lista completa | ESTADO = como esta o painel | SAIR = volta ao tempo real
+  ---- ESTADO DO PAINEL (MANUTENCAO) ----
+  LEDs da esquerda para a direita = LED 1 (verde de baixo) ate LED 6 (vermelho de cima)
+  Coluna 1 (pinos 22-27): 000000  0 de 6  manual  aviso(pino 46)=0
+  Coluna 2 (pinos 30-35): 000000  0 de 6  manual  aviso(pino 47)=0
+  Coluna 3 (pinos 38-43): 000000  0 de 6  manual  aviso(pino 48)=0
+  Buzzer (pino 49): BUZON=0 BEEP=0 ALARME=0
+> SET 2, 33
+  MANUT | 0001100000100001   [OP=0001 C=10 R=00 VALOR=00100001] SET 2, 33
+  -> coluna 2 em 33%: 1 de 6 LEDs acesos
+     PAINEL: C1=000000 C2=100000 C3=000000 | avisos=000 | buzzer=0 | alarme=0
+> SAIR
+  MODO NORMAL: painel em tempo real. O programa da CPU continua na memoria.
+  Digite MANUTENCAO para pausar o tempo real e controlar o painel.
+> AUTO
+  MODO CPU (trabalho). Digite NORMAL para voltar ao painel.
+  AUTO: execucao continua a partir de 0x00 (STOP cancela).
+  [0x00] IR=0001010000000000  READ 1
+         ACC=+19 (00010011)  FLAGS: sem comparacao valida
+         NIVEL: B1=19% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x01
+  [0x01] IR=1001010000011110  CMP 1, 30
+         ACC=-11 (11110101)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=19% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x02
+  [0x02] IR=1011000000000101  JL 0x05
+         ACC=-11 (11110101)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=19% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=apagado
+         PROXIMO PC=0x05
+  INFO: bomba 1 = 19% -> digito 2 no display (LCD)
+  [0x05] IR=0010010000000000  INFO 1
+         ACC=+19 (00010011)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=19% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=000 buzzer=0 display=2
+         PROXIMO PC=0x06
+  ALARME CORRETIVO: bomba 2 (buzzer ligado)
+  [0x06] IR=0111100000000000  ALARM 2
+         ACC=+19 (00010011)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=19% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=010 buzzer=1 display=2
+         PROXIMO PC=0x07
+  [0x07] IR=1111000000000000  HALT
+         ACC=+19 (00010011)  FLAGS: L=1 Z=0 G=0
+         NIVEL: B1=19% B2=--- B3=---
+         SAIDAS: bombas=000 preventivo=000 corretivo=010 buzzer=1 display=2
+         PROXIMO: parado (HALT)
+  HALT: programa encerrado normalmente (saidas mantidas). Use RUN ou AUTO para executar de novo.
